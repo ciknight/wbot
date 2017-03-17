@@ -77,11 +77,14 @@ def group_callback(msg):
     key = '{}:{}'.format(msg['FromUserName'], msg['RefMsgId'])
     groupNmae = itchat.search_chatrooms(userName=msg['FromUserName']).get('NickName')
     try:
-        replay_text = '{} recall message is {}'.format(msg['ActualNickName'], itchat.get_cache(key))
-        if replay_text.startswith(u'<msg><emoji'):
-            replay_text = "【一张少儿不宜的图片,就不给大家看了】"
+        replay_info = itchat.get_cache(key)
+        if msg['ActualNickName'] == '北京-web-一千':
+            replay_info = 'None'
+        if replay_info.startswith(u'<msg><emoji'):
+            replay_info = "【一张少儿不宜的图片,就不给大家看了】"
+        replay_text = '{} recall message is {}'.format(msg['ActualNickName'], replay_info)
         logging.info('group {}: {}: recall message is {}'.format(
-            groupNmae, msg['ActualNickName'], replay_text))
+            groupNmae, msg['ActualNickName'], replay_info))
     except KeyError as e:
         logging.error('Keyerror {}'.format(str(e)))
         return
