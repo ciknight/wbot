@@ -80,6 +80,8 @@ def group_callback(msg):
         return
     try:
         replay_text = '{} recall message is {}'.format(msg['ActualNickName'], itchat.get_cache(key))
+        if replay_text.startswith('<msg><emoji'):
+            replay_text = "【一张少儿不宜的图片,就不给大家看了】"
         logging.info('group {}: {}: recall message is {}'.format(
             groupNmae, msg['ActualNickName'], replay_text))
     except KeyError as e:
