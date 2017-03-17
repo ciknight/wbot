@@ -76,6 +76,8 @@ def groupchat_reply(msg):
 def group_callback(msg):
     key = '{}:{}'.format(msg['FromUserName'], msg['RefMsgId'])
     groupNmae = itchat.search_chatrooms(userName=msg['FromUserName']).get('NickName')
+    if groupNmae == '北京-web-一千':
+        return
     try:
         replay_text = '{} recall message is {}'.format(msg['ActualNickName'], itchat.get_cache(key))
         logging.info('group {}: {}: recall message is {}'.format(
