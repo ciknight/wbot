@@ -119,6 +119,10 @@ def __configured_reply():
         replyFn = __functionDict['MpChat'].get(msg['Type'])
         if replyFn: send(replyFn(msg), msg.get('FromUserName'))
     else:
+        if msg['Type'] != content.RECALL:
+            # save cache
+            key = '{}:{}'.format(msg['FromUserName'], msg['MsgId'])
+            set_cache(key, msg['Content'])
         replyFn = __functionDict['FriendChat'].get(msg['Type'])
         if replyFn: send(replyFn(msg), msg.get('FromUserName'))
 
